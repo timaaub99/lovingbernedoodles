@@ -1,0 +1,32 @@
+{
+  "name": "loving-berne-doodles-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loving Bernedoodles static site with admin API",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "powershell -ExecutionPolicy Bypass -File ./build.ps1",
+    "build:bash": "bash ./build.sh"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.15",
+    "@supabase/supabase-js": "^2.56.1",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.8.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.6.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.2",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "terser": "^5.49.0"
+  }
+}
