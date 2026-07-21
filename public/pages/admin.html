@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loving Bernedoodles | Admin Dashboard</title>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-dashboard-body">
+    <header class="admin-topbar">
+      <div class="admin-topbar-inner">
+        <div class="admin-topbar-brand">
+          <span class="admin-topbar-logo">🐾</span>
+          <span class="admin-topbar-title"
+            >Loving Bernedoodles
+            <span class="admin-topbar-badge">Admin</span></span
+          >
+        </div>
+        <nav class="admin-topbar-nav">
+          <a href="index.html" target="_blank" class="admin-topbar-link"
+            >View Site ↗</a
+          >
+          <button
+            class="btn btn-secondary admin-topbar-logout"
+            id="adminLogoutBtn"
+            type="button"
+            >Log out</button
+          >
+        </nav>
+      </div>
+    </header>
+
+    <div class="admin-layout" id="adminApp">
+      <aside class="admin-sidebar">
+        <nav class="admin-sidebar-nav">
+          <a
+            href="#section-site-settings"
+            class="admin-sidebar-link active"
+            data-section="section-site-settings"
+          >
+            <span class="admin-sidebar-icon">⚙️</span> Site Settings
+          </a>
+          <a
+            href="#section-pricing"
+            class="admin-sidebar-link"
+            data-section="section-pricing"
+          >
+            <span class="admin-sidebar-icon">💰</span> Pricing Cards
+          </a>
+          <a
+            href="#section-litters"
+            class="admin-sidebar-link"
+            data-section="section-litters"
+          >
+            <span class="admin-sidebar-icon">🐶</span> Litters
+          </a>
+          <a
+            href="#section-gallery"
+            class="admin-sidebar-link"
+            data-section="section-gallery"
+          >
+            <span class="admin-sidebar-icon">🖼️</span> Gallery
+          </a>
+          <a
+            href="#section-image-library"
+            class="admin-sidebar-link"
+            data-section="section-image-library"
+          >
+            <span class="admin-sidebar-icon">🗂️</span> Image Library
+          </a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <div class="admin-page-header">
+          <h1>Content Management</h1>
+          <p class="admin-page-subtitle"
+            >Edit and publish site content across all pages.</p
+          >
+        </div>
+
+        <p class="admin-feedback" id="adminFeedback" aria-live="polite"></p>
+
+        <!-- ═══ SITE SETTINGS ═══ -->
+        <section class="admin-panel" id="section-site-settings">
+          <div class="admin-panel-header">
+            <div class="admin-panel-title-group">
+              <h2 class="admin-panel-title">⚙️ Site Settings</h2>
+              <p class="admin-panel-desc"
+                >Controls brand name, contact info, footer text, and social
+                links used throughout the site.</p
+              >
+            </div>
+            <button
+              class="btn btn-primary"
+              id="saveSiteSettingsBtn"
+              type="button"
+              >Save &amp; Publish</button
+            >
+          </div>
+
+          <div class="admin-preview-banner">
+            <p class="admin-preview-label"
+              >📍 Preview — Footer (bottom of every page)</p
+            >
+            <div class="admin-preview-footer">
+              <div class="admin-preview-footer-brand">
+                <strong id="preview-brand-name">Loving Bernedoodles</strong>
+                <p id="preview-footer-desc"
+                  >Healthy, family-raised Bernedoodles with breeder support at
+                  every step.</p
+                >
+              </div>
+              <div class="admin-preview-footer-contact">
+                <span id="preview-phone">📞 214-406-3244</span>
+                <span id="preview-email">✉️ hello@lovingbernedoodles.com</span>
+              </div>
+              <div class="admin-preview-footer-socials" id="preview-socials">
+                <span class="admin-preview-social-pill">Instagram</span>
+                <span class="admin-preview-social-pill">Facebook</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="admin-form" id="siteSettingsForm">
+            <div class="admin-form-section">
+              <h3 class="admin-form-section-title">Brand &amp; Footer</h3>
+              <div class="admin-grid-two">
+                <label>
+                  Brand Name
+                  <input type="text" name="brandName" required />
+                </label>
+                <label>
+                  Footer Description
+                  <input type="text" name="footerDescription" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="admin-form-section">
+              <h3 class="admin-form-section-title">Contact Details</h3>
+              <div class="admin-grid-two">
+                <label>
+                  Phone (Display)
+                  <input type="text" name="phoneDisplay" required />
+                </label>
+                <label>
+                  Phone (E.164 format)
+                  <input
+                    type="text"
+                    name="phoneE164"
+                    placeholder="+12144063244"
+                    required
+                  />
+                </label>
+                <label>
+                  Email Address
+                  <input type="email" name="email" required />
+                </label>
+                <label>
+                  WhatsApp Number
+                  <span class="admin-label-hint">(optional)</span>
+                  <input
+                    type="text"
+                    name="whatsappNumber"
+                    placeholder="e.g. +12144063244"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div class="admin-form-section">
+              <div class="admin-form-section-head">
+                <h3 class="admin-form-section-title">Social Links</h3>
+                <button
+                  class="btn btn-secondary btn-sm"
+                  id="addSocialBtn"
+                  type="button"
+                  >+ Add Social</button
+                >
+              </div>
+              <p class="admin-hint"
+                >These appear as pill links in the site footer.</p
+              >
+              <div id="socialList"></div>
+            </div>
+          </form>
+        </section>
+
+        <!-- ═══ PRICING CARDS ═══ -->
+        <section class="admin-panel" id="section-pricing">
+          <div class="admin-panel-header">
+            <div class="admin-panel-title-group">
+              <h2 class="admin-panel-title">💰 Pricing Cards</h2>
+              <p class="admin-panel-desc"
+                >Controls the pricing cards shown on the
+                <a href="pricing.html" target="_blank">Pricing page</a>.</p
+              >
+            </div>
+            <button
+              class="btn btn-secondary"
+              id="addPricingCardBtn"
+              type="button"
+              >+ Add Card</button
+            >
+          </div>
+
+          <div class="admin-preview-banner">
+            <p class="admin-preview-label">📍 Preview — Pricing page cards</p>
+            <div class="admin-preview-price-grid" id="pricingPreviewGrid">
+              <div class="admin-preview-price-card">
+                <strong>Mini Bernedoodles</strong>
+                <span class="admin-preview-price-value">$4,500 – $7,500</span>
+                <p
+                  >Popular for families wanting a smaller Bernedoodle
+                  companion.</p
+                >
+              </div>
+              <div class="admin-preview-price-card">
+                <strong>Standard Bernedoodles</strong>
+                <span class="admin-preview-price-value">$3,500 – $6,500</span>
+                <p>Classic size with balanced temperament.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="pricingList"></div>
+        </section>
+
+        <!-- ═══ LITTERS ═══ -->
+        <section class="admin-panel" id="section-litters">
+          <div class="admin-panel-header">
+            <div class="admin-panel-title-group">
+              <h2 class="admin-panel-title">🐶 Litters Manager</h2>
+              <p class="admin-panel-desc"
+                >Controls the litter cards shown on the
+                <a href="current-litters.html" target="_blank"
+                  >Current Litters page</a
+                >
+                and featured selections shown on the homepage.</p
+              >
+            </div>
+            <div class="admin-inline-actions">
+              <button class="btn btn-secondary" id="addLitterBtn" type="button"
+                >+ Add Litter</button
+              >
+              <button
+                class="btn btn-primary"
+                id="publishLittersBtn"
+                type="button"
+                >Publish All</button
+              >
+            </div>
+          </div>
+
+          <div class="admin-preview-banner">
+            <p class="admin-preview-label"
+              >📍 Preview — Current Litters page card</p
+            >
+            <article class="admin-preview-litter-card">
+              <img
+                class="admin-preview-litter-image"
+                id="preview-litter-image"
+                src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=900&q=80"
+                alt="Litter preview image"
+              />
+              <div class="admin-preview-litter-info">
+                <span class="admin-preview-tag" id="preview-litter-status"
+                  >Available</span
+                >
+                <strong id="preview-litter-name">Litter Name</strong>
+                <p id="preview-litter-summary"
+                  >Mini Bernedoodles | 8 weeks | Ready this month</p
+                >
+                <div class="admin-preview-litter-details" id="preview-litter-details">
+                  <span>Date born: May 20</span>
+                  <span>Age: 8 weeks</span>
+                </div>
+                <button class="admin-preview-btn" id="preview-litter-cta" type="button"
+                  >See Details</button
+                >
+              </div>
+            </article>
+          </div>
+
+          <div id="littersList"></div>
+        </section>
+
+        <!-- ═══ GALLERY ═══ -->
+        <section class="admin-panel" id="section-gallery">
+          <div class="admin-panel-header">
+            <div class="admin-panel-title-group">
+              <h2 class="admin-panel-title">🖼️ Gallery Manager</h2>
+              <p class="admin-panel-desc"
+                >Controls the images and videos shown on the
+                <a href="gallery.html" target="_blank">Gallery page</a>.</p
+              >
+            </div>
+            <div class="admin-inline-actions">
+              <button
+                class="btn btn-secondary"
+                id="addGalleryItemBtn"
+                type="button"
+                >+ Add Item</button
+              >
+              <button
+                class="btn btn-primary"
+                id="publishGalleryBtn"
+                type="button"
+                >Publish All</button
+              >
+            </div>
+          </div>
+
+          <div class="admin-preview-banner">
+            <p class="admin-preview-label"
+              >📍 Preview — Gallery page grid layout</p
+            >
+            <div class="admin-preview-gallery-grid">
+              <div class="admin-preview-gallery-cell">📷<span>Image</span></div>
+              <div class="admin-preview-gallery-cell">📷<span>Image</span></div>
+              <div
+                class="admin-preview-gallery-cell admin-preview-gallery-cell-video"
+                >▶<span>Video</span></div
+              >
+              <div class="admin-preview-gallery-cell">📷<span>Image</span></div>
+            </div>
+          </div>
+
+          <div class="admin-upload-box">
+            <h3 class="admin-upload-title">Upload Image</h3>
+            <p class="admin-hint"
+              >Upload a photo first, then copy its path into a gallery item's
+              Source URL field.</p
+            >
+            <form id="imageUploadForm" class="admin-form admin-inline-form">
+              <input
+                type="file"
+                id="imageUploadInput"
+                name="image"
+                accept="image/jpeg,image/png,image/webp"
+                required
+              />
+              <button class="btn btn-secondary" type="submit">Upload</button>
+            </form>
+            <p
+              class="admin-feedback"
+              id="uploadFeedback"
+              aria-live="polite"
+            ></p>
+          </div>
+
+          <div id="galleryList"></div>
+        </section>
+
+        <!-- ═══ IMAGE LIBRARY ═══ -->
+        <section class="admin-panel" id="section-image-library">
+          <div class="admin-panel-header">
+            <div class="admin-panel-title-group">
+              <h2 class="admin-panel-title">🗂️ Uploaded Image Library</h2>
+              <p class="admin-panel-desc"
+                >Review uploaded images, copy their URLs for reuse, and delete
+                old files when needed.</p
+              >
+            </div>
+            <button class="btn btn-secondary" id="refreshUploadsBtn" type="button"
+              >Refresh</button
+            >
+          </div>
+          <div id="uploadedImagesList"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

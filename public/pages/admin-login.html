@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loving Bernedoodles | Admin Login</title>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="admin-auth-page">
+      <section class="admin-auth-card">
+        <p class="eyebrow">Admin Access</p>
+        <h1>Sign in to Dashboard</h1>
+        <p>Use your owner credentials to manage website content.</p>
+        <form id="adminLoginForm" class="admin-form">
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" autocomplete="current-password" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Sign In</button>
+          <p class="admin-feedback" id="adminLoginFeedback" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <script src="admin.js"></script>
+  </body>
+</html>
